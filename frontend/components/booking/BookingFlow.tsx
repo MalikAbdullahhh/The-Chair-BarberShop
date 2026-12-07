@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import { sendContact } from "@/lib/fwContact";
 import { barbers as localBarbers, services as localServices } from "@/data/site";
 import { media } from "@/data/media";
 import type { Barber, Service } from "@/lib/types";
@@ -318,6 +319,14 @@ export function BookingFlow() {
             notes: notesArray.join("\n")
           }
         })
+      });
+      sendContact("the-chair", {
+        name: v.name?.trim() || "Guest",
+        email: v.email?.trim() || undefined,
+        phone: v.phone?.trim() || undefined,
+        subject: `New booking · ${b.service.name} · ${b.date} ${b.time}`,
+        message: `${v.name?.trim() || "A guest"} booked ${b.service.name} with ${b.barber.name} on ${b.date} at ${b.time}.` + (notesArray.length ? `\n\n${notesArray.join("\n")}` : ""),
+        fields: { Service: b.service.name, Barber: b.barber.name, Date: b.date, Time: b.time, "Add-ons": b.addons.map((a) => a.name).join(", "), Reference: out?.appointment?._id },
       });
       toast.success("Your chair is confirmed and protected.");
       b.clear();
