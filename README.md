@@ -1,11 +1,35 @@
-# THE CHAIR — Professional V3
+# THE CHAIR — Barbershop Booking Website & Appointment System (Next.js + Express + MongoDB)
 
-Full-stack barber booking platform with an editorial public experience and an integrated operations/admin system.
+**A full-stack barbershop booking website: clients book a barber online by service, barber, date and time, and staff run the shop from an admin dashboard.** Built by [Abdullah Malik](https://abdullahmalik.work) at [Fluxwright](https://www.fluxwright.co).
+
+**Live demo: [the-chair.fluxwright.co](https://the-chair.fluxwright.co)** · [Book an appointment](https://the-chair.fluxwright.co/booking)
+
+[![THE CHAIR barbershop booking website home page](docs/the-chair-barbershop-booking-website.jpg)](https://the-chair.fluxwright.co)
+
+THE CHAIR is a concept brand used to demonstrate a premium barber appointment booking system. It pairs an editorial public site with real booking logic (live availability, slot locking, change requests) and a complete admin/operations panel. Use it as a reference for a barber shop website, a salon booking system or any appointment-based business.
+
+## Features
+
+- **Online barber booking** in five steps — service, barber, date, time, details — with live availability from each barber's schedule and existing appointments.
+- **No double bookings** — a slot is locked while a client books it; confirmation page with a booking reference; booking notifications emailed through a mail relay.
+- **Client accounts** (JWT) — view appointments, request changes, leave reviews.
+- **Admin dashboard** — appointments (create, edit, cancel, approve/reject change requests), services, barbers, clients, reviews, journal, lookbook, memberships, site content and settings.
+- **Editorial public site** — services and prices, barber profiles, membership plans, lookbook, the house, journal, visit page with map directions.
+- **CMS-driven content with safe fallbacks** — sections stay intact even when the database is only partly populated.
+- Smooth scrolling and motion (Framer Motion, Lenis) with mobile/touch and reduced-motion fallbacks.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Lenis, React Hook Form + Zod |
+| Backend | Node.js, Express, MongoDB (Mongoose), JWT auth |
+| Hosting | Cloudflare Workers (frontend via OpenNext, API as a Worker) |
 
 ## Structure
 
-- `frontend/` — Next.js App Router, TypeScript, Framer Motion, Lenis, Tailwind CSS
-- `backend/` — Node.js, Express.js, MongoDB/Mongoose
+- `frontend/` — Next.js App Router app (public site, booking flow, client account, admin)
+- `backend/` — Express REST API (`src/routes.js`, booking/availability logic in `src/booking.js`, seed data in `src/seed.js`)
 
 ## V3 stability and UX pass
 
@@ -54,7 +78,7 @@ This revision focuses on fixing the previously fragile route and interaction beh
 - `/admin/content`
 - `/admin/settings`
 
-## Run locally
+## Getting started (run locally)
 
 ### Backend
 
@@ -88,13 +112,27 @@ Change the seed credentials before any real deployment.
 
 The designed fallback photography URLs are centralized in `frontend/data/media.ts`. Every public image renders through `frontend/components/media/EditorialImage.tsx`. If a remote image or a CMS-entered URL fails, the component automatically switches to a local branded fallback in `frontend/public/media/`, preserving the composition and preventing broken-image UI.
 
-## Validation performed for this package
+## FAQ
 
-- Backend source files checked with `node --check`.
-- Frontend TS/TSX parsed with the TypeScript compiler API.
-- Local alias imports checked for missing files.
-- CSS brace structure checked.
-- Emoji/dingbat codepoint scan performed across frontend source.
-- Public section-count audit performed.
+**What is THE CHAIR?**
+A full-stack barbershop booking website and appointment system built by Abdullah Malik at Fluxwright: an editorial public site plus online booking, client accounts and an admin dashboard.
 
-A complete `next build` was not executed in the packaging environment because frontend dependencies could not be installed there. Run `npm install && npm run build` locally before deployment.
+**How does online barber booking work?**
+Five steps: service, barber, date, time and details. Availability is calculated live, and the chosen slot is locked while you book so two clients can't take the same chair.
+
+**What can the admin dashboard do?**
+Manage appointments and change requests, services, barbers, clients, reviews, journal stories, lookbook images, memberships, site content and settings.
+
+**What tech stack does it use?**
+Next.js 15, React 19, TypeScript and Tailwind CSS on the frontend; Node.js, Express, MongoDB and JWT on the backend; deployed on Cloudflare Workers.
+
+**Is THE CHAIR a real barbershop?**
+No — it is a concept brand that demonstrates the booking system. Shop details are illustrative.
+
+**Can I get a booking website like this for my barbershop or salon?**
+Yes — [Fluxwright](https://www.fluxwright.co) designs and builds custom booking websites and web apps.
+
+## Author
+
+Built by **[Abdullah Malik](https://abdullahmalik.work)** · **[Fluxwright](https://www.fluxwright.co)**
+[GitHub](https://github.com/MalikAbdullahhh) · [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/)
