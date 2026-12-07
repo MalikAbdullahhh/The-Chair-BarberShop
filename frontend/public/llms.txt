@@ -1,0 +1,27 @@
+# THE CHAIR — Barbershop Booking Website
+
+> THE CHAIR is a full-stack barbershop booking website and appointment system built by Abdullah Malik at Fluxwright, with Next.js 15 on the frontend and an Express + MongoDB API. It is a concept brand used to demonstrate the product; the source code is public on GitHub.
+
+- Online booking in five steps: service, barber, date, time, details. Availability is computed live from barber schedules and existing appointments, and slots are locked during booking to prevent double bookings. Confirmation page with a booking reference.
+- Client accounts (JWT auth): view appointments, request changes, leave reviews.
+- Admin dashboard: appointments (create, edit, cancel, approve/reject change requests), services, barbers, clients, reviews, journal, lookbook, memberships, site content and settings.
+- Public pages: services and prices, barber profiles, membership plans, lookbook, the house, journal, visit.
+- Stack: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Lenis; Node.js, Express, MongoDB/Mongoose; deployed on Cloudflare Workers (OpenNext).
+- Source code: https://github.com/MalikAbdullahhh/The-Chair-BarberShop
+- Note: THE CHAIR is not a real barbershop; shop details are illustrative and bookings go to a demo database.
+
+## Pages
+
+- [Home](https://the-chair.fluxwright.co/): overview, live "next chairs" board and FAQ about the booking system
+- [Book an appointment](https://the-chair.fluxwright.co/booking)
+- [Services](https://the-chair.fluxwright.co/services)
+- [Barbers](https://the-chair.fluxwright.co/barbers)
+- [Membership](https://the-chair.fluxwright.co/membership)
+- [Lookbook](https://the-chair.fluxwright.co/lookbook)
+- [Journal](https://the-chair.fluxwright.co/journal)
+- [Visit](https://the-chair.fluxwright.co/visit)
+
+## About
+
+- Built by [Abdullah Malik](https://abdullahmalik.work) — full-stack and AI developer ([GitHub](https://github.com/MalikAbdullahhh), [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/)).
+- Published by [Fluxwright](https://www.fluxwright.co), a digital studio for AI agents, automation, websites, web and mobile apps.

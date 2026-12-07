@@ -1,1 +1,1 @@
-import {LookbookExperience} from "@/components/site/LookbookExperience";export default function Page(){return <LookbookExperience/>}
+import type {Metadata} from "next";import {pageMeta} from "@/lib/seo";import {LookbookExperience} from "@/components/site/LookbookExperience";export const metadata:Metadata=pageMeta('/lookbook','Haircut Lookbook','A lookbook of haircuts and beard styles from THE CHAIR — reference a shape, texture or mood and book it with your barber online.');export default function Page(){return <LookbookExperience/>}

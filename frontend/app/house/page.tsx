@@ -1,1 +1,1 @@
-import {HouseExperience} from "@/components/site/HouseExperience";export default function Page(){return <HouseExperience/>}
+import type {Metadata} from "next";import {pageMeta} from "@/lib/seo";import {HouseExperience} from "@/components/site/HouseExperience";export const metadata:Metadata=pageMeta('/house','The House','Inside THE CHAIR: the space, the standards and the rhythm of a premium barbershop experience built around protected time.');export default function Page(){return <HouseExperience/>}

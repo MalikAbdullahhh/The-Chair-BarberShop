@@ -1,1 +1,1 @@
-import {MembershipExperience} from "@/components/site/MembershipExperience";export default function Page(){return <MembershipExperience/>}
+import type {Metadata} from "next";import {pageMeta} from "@/lib/seo";import {MembershipExperience} from "@/components/site/MembershipExperience";export const metadata:Metadata=pageMeta('/membership','Barbershop Membership Plans','Barbershop membership plans on THE CHAIR: choose a rhythm, keep the same barber and get priority access to appointment times.');export default function Page(){return <MembershipExperience/>}

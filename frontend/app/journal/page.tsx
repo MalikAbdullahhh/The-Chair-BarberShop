@@ -1,1 +1,1 @@
-import {JournalExperience} from "@/components/site/JournalExperience";export default function Page(){return <JournalExperience/>}
+import type {Metadata} from "next";import {pageMeta} from "@/lib/seo";import {JournalExperience} from "@/components/site/JournalExperience";export const metadata:Metadata=pageMeta('/journal','Journal — Grooming Notes','Field notes from THE CHAIR: grooming advice, haircut maintenance and barbershop stories, with filters by topic.');export default function Page(){return <JournalExperience/>}

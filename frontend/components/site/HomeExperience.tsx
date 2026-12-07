@@ -1,4 +1,5 @@
 "use client";
+import {ProjectFaq} from "@/components/site/ProjectFaq";
 import {EditorialImage as Image} from "@/components/media/EditorialImage";import Link from "next/link";import {useEffect,useMemo,useRef,useState} from "react";import {AnimatePresence,motion,useMotionValue,useScroll,useSpring,useTransform} from "framer-motion";import {ArrowDownRight,ArrowUpRight,Play} from "lucide-react";import {api} from "@/lib/api";import {media} from "@/data/media";import {barbers,looks,services,journal} from "@/data/site";import {useBooking} from "@/components/providers/BookingProvider";import {RevealLines,RevealText} from "@/components/motion/RevealText";import {ParallaxMedia} from "@/components/motion/ParallaxMedia";import {ScrollWords} from "@/components/motion/ScrollWords";import {Magnetic} from "@/components/motion/Magnetic";import {Typewriter} from "@/components/motion/Typewriter";import {usePublicData} from "@/components/providers/PublicDataProvider";import {useDesktopMotion} from "@/components/motion/useMotionMode";
 
 function Hero(){
@@ -20,13 +21,13 @@ function Hero(){
         <Image src={media.hero} alt="Barber at work" fill priority sizes="100vw"/>
         <div className="h-hero-vignette"/>
         <div className="h-hero-top">
-          <span>{c?.eyebrow||"01 / ARRIVAL"}</span>
+          <h1 className="h-hero-kicker">THE CHAIR / BARBERSHOP BOOKING</h1>
           <span>HOUSE MODE / <Typewriter words={["CUT","DETAIL","RESET","RESTYLE"]}/></span>
         </div>
-        <motion.h1 style={desktop?{y:yTitle}:undefined}>
+        <motion.div className="h-hero-title" style={desktop?{y:yTitle}:undefined}>
           <RevealLines lines={[title.slice(0,-1).join(" ")||"TAKE YOUR"]}/>
           <em><RevealLines lines={[lastTitle]}/></em>
-        </motion.h1>
+        </motion.div>
         <motion.p style={desktop?{y:yMeta}:undefined}>
           {c?.copy||<>A private grooming experience,<br/>built around your time.</>}
         </motion.p>
@@ -390,4 +391,4 @@ function Visit(){
 
 function FinalCTA(){const {content}=usePublicData();const c=content["home.final"];const ft=String(c?.title||"YOUR CHAIR IS WAITING.").split(" ");return <section className="h-final"><span>{c?.eyebrow||"17 / YOUR NEXT CHAIR"}</span><h2><RevealText>{ft.slice(0,2).join(" ")}</RevealText><br/><em><RevealText>{ft.slice(2).join(" ")}</RevealText></em></h2><div className="final-meta"><span><small>TODAY</small><b>17:30</b></span><span><small>WITH</small><b>JACK</b></span></div><Magnetic><Link className="final-book" href="/booking" data-cursor="BOOK">TAKE 17:30 <ArrowUpRight/></Link></Magnetic></section>}
 
-export function HomeExperience(){return <main className="home-v2"><Hero/><LiveBoard/><Manifesto/><ServiceLedger/><ChairMap/><BarberStory/><Transformation/><ContactSheet/><ServiceBuilder/><Atmosphere/><WorkWall/><QuoteStage/><HouseReveal/><Membership/><JournalPreview/><Visit/><FinalCTA/></main>}
+export function HomeExperience(){return <main className="home-v2"><Hero/><LiveBoard/><Manifesto/><ServiceLedger/><ChairMap/><BarberStory/><Transformation/><ContactSheet/><ServiceBuilder/><Atmosphere/><WorkWall/><QuoteStage/><HouseReveal/><Membership/><JournalPreview/><Visit/><ProjectFaq/><FinalCTA/></main>}

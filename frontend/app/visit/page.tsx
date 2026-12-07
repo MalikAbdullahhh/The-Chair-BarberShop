@@ -1,1 +1,1 @@
-import {VisitExperience} from "@/components/site/VisitExperience";export default function Page(){return <VisitExperience/>}
+import type {Metadata} from "next";import {pageMeta} from "@/lib/seo";import {VisitExperience} from "@/components/site/VisitExperience";export const metadata:Metadata=pageMeta('/visit','Visit — Hours & Directions','Opening hours, directions and contact details for THE CHAIR barbershop concept, with one-tap map directions and online booking.');export default function Page(){return <VisitExperience/>}

@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { SignUpPage } from "@/components/auth/SignUpPage";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Open Client File — Register",
   description: "Create your private client file for seamless appointment booking and style continuity at THE CHAIR."
 };

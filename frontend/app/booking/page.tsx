@@ -1,1 +1,1 @@
-import {BookingFlow} from "@/components/booking/BookingFlow";export default function Page(){return <BookingFlow/>}
+import type {Metadata} from "next";import {pageMeta} from "@/lib/seo";import {BookingFlow} from "@/components/booking/BookingFlow";export const metadata:Metadata=pageMeta('/booking','Book a Barber Appointment Online','Book a barber appointment online in five steps: service, barber, date, time and details — with live availability and instant confirmation.');export default function Page(){return <BookingFlow/>}

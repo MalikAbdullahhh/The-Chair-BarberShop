@@ -1,1 +1,1 @@
-import {ClientAccount} from "@/components/account/ClientAccount";export default function Page(){return <ClientAccount/>}
+import type {Metadata} from "next";import {ClientAccount} from "@/components/account/ClientAccount";export const metadata:Metadata={title:'Client Account',robots:{index:false,follow:true}};export default function Page(){return <ClientAccount/>}

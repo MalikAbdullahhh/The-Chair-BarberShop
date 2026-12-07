@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { SignInPage } from "@/components/auth/SignInPage";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Sign In — Client File",
   description: "Access your protected appointments, request changes, and manage your grooming profile at THE CHAIR."
 };
